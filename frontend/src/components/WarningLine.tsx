@@ -1,5 +1,4 @@
 import React from 'react';
-import styled from 'styled-components';
 
 interface Warning {
   isInfo: boolean;
@@ -7,16 +6,15 @@ interface Warning {
 }
 
 const WarningLine: React.FC<Warning> = ({ isInfo, warning }) => {
-  return <Wrapper $isInfo={isInfo}>{warning}</Wrapper>;
+  return (
+    <div
+      className={`w-full flex items-center justify-start mx-1.5 text-left font-light text-[15px] ${
+        isInfo ? 'text-green' : 'text-red'
+      }`}
+    >
+      {warning}
+    </div>
+  );
 };
 
 export default WarningLine;
-
-const Wrapper = styled.div<{ $isInfo: boolean }>`
-  width: 100%;
-  ${({ theme }) => theme.flex.left}
-  margin: 6px;
-
-  ${({ $isInfo, theme }) => ($isInfo ? theme.fonts.info : theme.fonts.warning)}
-  text-align: left;
-`;

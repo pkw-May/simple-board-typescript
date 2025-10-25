@@ -1,5 +1,4 @@
 import React from 'react';
-import styled from 'styled-components';
 
 interface AvatarIconProps {
   name: string;
@@ -9,13 +8,14 @@ interface AvatarIconProps {
 
 const AvatarIcon: React.FC<AvatarIconProps> = ({ name, colorCode, size }) => {
   const avatarUrl = `https://ui-avatars.com/api/?name=${name}&background=${colorCode}&bold=true&color=ffffff&size=512`;
-  return <Avatar src={avatarUrl} size={size} />;
+  return (
+    <img
+      src={avatarUrl}
+      alt={name}
+      className="rounded-full"
+      style={{ width: size, height: size }}
+    />
+  );
 };
 
 export default AvatarIcon;
-
-const Avatar = styled.img<{ size: string }>`
-  width: ${({ size }) => size};
-  height: ${({ size }) => size};
-  border-radius: 50%;
-`;

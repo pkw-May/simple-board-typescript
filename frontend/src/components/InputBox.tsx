@@ -1,5 +1,4 @@
 import React from 'react';
-import styled from 'styled-components';
 
 export type InputBoxType = 'post' | 'comment';
 interface InputBoxProps {
@@ -17,47 +16,23 @@ const InputBox: React.FC<InputBoxProps> = ({
   onChangeHandler,
   title,
 }: InputBoxProps) => {
+  const height = type === 'post' ? 'h-[200px]' : 'h-[48px]';
+
   return (
-    <Wrapper>
-      {title && <Title>{title}</Title>}
-      <Input
+    <div className="w-full">
+      {title && (
+        <h5 className="font-bold text-lg text-lightGray mb-[3px]">{title}</h5>
+      )}
+      <textarea
         onChange={e => {
           onChangeHandler(e);
         }}
         value={value}
         name={name}
-        $type={type}
+        className={`w-full ${height} p-[15px] flex items-center justify-start rounded-basic border border-gray bg-bgBlack text-lightGray font-light text-base focus:border-0 focus:outline-2 focus:outline-skyblue focus:outline focus:rounded-basic`}
       />
-    </Wrapper>
+    </div>
   );
 };
 
 export default InputBox;
-
-const Wrapper = styled.div`
-  width: 100%;
-`;
-
-const Title = styled.h5`
-  ${({ theme }) => theme.fonts.button}
-  margin-bottom: 3px;
-  color: ${({ theme }) => theme.colors.lightGray};
-`;
-
-const Input = styled.textarea<{ $type: InputBoxType }>`
-  width: 100%;
-  height: ${({ $type }) => ($type === 'post' ? '200px' : '48px')};
-  padding: 15px;
-  ${({ theme }) => theme.flex.left}
-  border-radius: ${({ theme }) => theme.radius.basic};
-  border: 1px solid ${({ theme }) => theme.colors.gray};
-  background-color: ${({ theme }) => theme.colors.bgBlack};
-
-  ${({ theme }) => theme.fonts.content}
-
-  &:focus {
-    border: none;
-    outline: 2px solid ${({ theme }) => theme.colors.skyblue} !important;
-    border-radius: ${({ theme }) => theme.radius.basic};
-  }
-`;

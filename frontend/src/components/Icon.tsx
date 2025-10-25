@@ -1,5 +1,4 @@
-import React from 'react';
-import styled, { css } from 'styled-components';
+import React, { useState } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { IconProp as AwesomeProp } from '@fortawesome/fontawesome-svg-core';
 import {
@@ -16,7 +15,7 @@ import {
 interface IconProps {
   iconStyle: IconStyle;
   icon: string;
-  onClickHandler?: (e: React.MouseEvent<HTMLButtonElement> | any) => void | any;
+  onClickHandler?: (e: React.MouseEvent<HTMLDivElement> | any) => void | any;
 }
 
 interface IconStyle {
@@ -36,45 +35,44 @@ const iconList = {
   loading: faSpinner,
 };
 
+const colorMap: { [key: string]: string } = {
+  orange: 'rgb(255, 165, 0)',
+  white: 'rgb(255, 255, 255)',
+  red: 'rgb(255, 51, 138)',
+  gray: 'rgb(200, 200, 200)',
+};
+
 const Icon: React.FC<IconProps> = ({ icon, iconStyle, onClickHandler }) => {
+  const [isHovered, setIsHovered] = useState(false);
+  const size = iconStyle.size ? `${iconStyle.size}px` : '16px';
+  const hoverColor = iconStyle.color
+    ? colorMap[iconStyle.color]
+    : colorMap.orange;
+  const cursor = iconStyle.disable ? 'default' : 'pointer';
+  const pointerEvents = iconStyle.disable ? 'none' : 'auto';
+
   return (
-    <IconWrapper
-      $iconStyle={iconStyle}
+    <div
+      className="w-auto p-[5px] opacity-100"
+      style={{
+        fontSize: size,
+        cursor: cursor,
+        pointerEvents: pointerEvents,
+        color: isHovered ? hoverColor : colorMap.gray,
+      }}
       onClick={e => {
         if (onClickHandler) {
           onClickHandler(e);
         }
       }}
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
     >
       <FontAwesomeIcon
         icon={iconList[icon as keyof typeof iconList] as AwesomeProp}
       />
-    </IconWrapper>
+    </div>
   );
 };
 
 export default Icon;
-
-const IconWrapper = styled.div<{ $iconStyle: IconStyle }>`
-  width: auto;
-  padding: 5px;
-
-  color: ${({ theme }) => theme.colors.gray};
-  opacity: 1;
-
-  font-size: ${({ $iconStyle }) =>
-    $iconStyle.size ? `${$iconStyle.size}px` : '16px'};
-
-  cursor: ${({ $iconStyle }) => ($iconStyle.disable ? 'default' : 'pointer')};
-
-  &:hover {
-    color: ${({ theme, $iconStyle }) =>
-      $iconStyle.color ? theme.colors[$iconStyle.color] : theme.colors.orange};
-  }
-
-  ${({ $iconStyle }) =>
-    $iconStyle.disable &&
-    css`
-      pointer-events: none;
-    `}
-`;

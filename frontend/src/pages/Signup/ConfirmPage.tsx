@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { useCreateUser } from '../../hooks/useCreateUser';
 import { InputLine, Button, Title } from '../../components';
-import styled from 'styled-components';
 
 const ConfirmPage: React.FC = () => {
   const { callCognitoVerify } = useCreateUser();
@@ -29,7 +28,7 @@ const ConfirmPage: React.FC = () => {
   };
 
   return (
-    <Wrapper>
+    <div className="flex items-center justify-center flex-col w-[300px] m-auto pt-10 gap-5">
       <Title title="이메일의 인증번호를 입력해주세요." />
       <InputLine type="text" name="code" onChangeHandler={updateInput} />
       <Button
@@ -37,17 +36,8 @@ const ConfirmPage: React.FC = () => {
         btnStyle={{ bgColor: 'skyblue', fontColor: 'white' }}
         onClickHandler={callCodeVerification}
       />
-    </Wrapper>
+    </div>
   );
 };
 
 export default ConfirmPage;
-
-const Wrapper = styled.div`
-  ${({ theme }) => theme.flex.center};
-  flex-direction: column;
-  width: 300px;
-  margin: auto;
-  padding-top: 40px;
-  gap: 20px;
-`;

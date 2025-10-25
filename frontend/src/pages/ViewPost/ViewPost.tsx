@@ -9,7 +9,6 @@ import useCallHandler from '../../hooks/useCallHandler';
 import { Icon, Title, PostBox, Button, InputBox } from '../../components';
 import CommentBox from './CommentBox';
 import { PAGE_CONFIGS, COMMENT_BTN_CONFIG } from './DATA';
-import styled from 'styled-components';
 
 const ViewPost: React.FC = () => {
   const navigate = useNavigate();
@@ -107,29 +106,29 @@ const ViewPost: React.FC = () => {
   }, []);
 
   return (
-    <Wrapper>
-      <TopBtnWrapper>
+    <div className="w-[95vw] flex items-center justify-center flex-col m-auto mb-[100px] gap-5">
+      <div className="w-full flex items-center justify-start mt-5 mb-[-30px]">
         <Icon
           icon="back"
           iconStyle={{ size: '20' }}
           onClickHandler={goToList}
         />
-      </TopBtnWrapper>
+      </div>
 
       <Title title={PAGE_CONFIGS.title} />
 
-      <ContentWrapper>
+      <div className="w-full">
         {isPostLoading && (
-          <EmptyArea>
+          <div className="flex items-center justify-center flex-col gap-[5px] font-light text-base text-lightGray">
             <Icon icon="loading" iconStyle={{ size: '25', disable: true }} />
-          </EmptyArea>
+          </div>
         )}
         {!isPostLoading && posts.length > 0 && (
           <PostBox type={postBoxType} {...posts[0]} />
         )}
-      </ContentWrapper>
+      </div>
 
-      <CommentInputWrapper>
+      <div className="w-full grid grid-cols-[2.5fr_1fr] gap-1.5 items-end">
         <InputBox
           onChangeHandler={updateInput}
           value={inputData}
@@ -137,12 +136,12 @@ const ViewPost: React.FC = () => {
           name={PAGE_CONFIGS.inputContent.name}
         />
         <Button {...COMMENT_BTN_CONFIG} onClickHandler={submitComment} />
-      </CommentInputWrapper>
-      <CommentList>
+      </div>
+      <ul className="w-full flex items-center justify-center flex-col rounded-basic gap-[3px]">
         {isCommentsLoading && (
-          <EmptyArea>
+          <div className="flex items-center justify-center flex-col gap-[5px] font-light text-base text-lightGray">
             <Icon icon="loading" iconStyle={{ size: '25', disable: true }} />
-          </EmptyArea>
+          </div>
         )}
         {!isCommentsLoading &&
           comments.length > 0 &&
@@ -156,67 +155,17 @@ const ViewPost: React.FC = () => {
             />
           ))}
         {!isCommentsLoading && comments.length === 0 && (
-          <EmptyArea>
+          <div className="flex items-center justify-center flex-col gap-[5px] font-light text-base text-lightGray">
             <Icon
               icon="sadFace"
               iconStyle={{ size: '25', color: 'white', disable: true }}
             />
             아직 댓글이 없습니다...ㅠㅠ
-          </EmptyArea>
+          </div>
         )}
-      </CommentList>
-    </Wrapper>
+      </ul>
+    </div>
   );
 };
 
 export default ViewPost;
-
-const Wrapper = styled.div`
-  width: 95vw;
-
-  ${({ theme }) => theme.flex.center}
-  flex-direction: column;
-  margin: auto;
-  margin-bottom: 100px;
-  gap: 20px;
-`;
-
-const TopBtnWrapper = styled.div`
-  width: 100%;
-  ${({ theme }) => theme.flex.left}
-
-  margin-top: 20px;
-  margin-bottom: -30px;
-`;
-
-const ContentWrapper = styled.div`
-  width: 100%;
-`;
-
-const CommentInputWrapper = styled.div`
-  width: 100%;
-
-  display: grid;
-  grid-template-columns: 2.5fr 1fr;
-  gap: 6px;
-  align-items: end;
-`;
-
-const CommentList = styled.ul`
-  width: 100%;
-  ${({ theme }) => theme.flex.center}
-  flex-direction: column;
-
-  border-radius: ${({ theme }) => theme.radius.basic};
-
-  gap: 3px;
-`;
-
-const EmptyArea = styled.div`
-  ${({ theme }) => theme.flex.center};
-  flex-direction: column;
-
-  gap: 5px;
-
-  ${({ theme }) => theme.fonts.content};
-`;

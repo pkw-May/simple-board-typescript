@@ -10,7 +10,6 @@ import {
   PAGE_CONFIGS,
   SIGNUP_BTN_CONFIG,
 } from './DATA';
-import styled from 'styled-components';
 
 type InputKey = 'username' | 'email' | 'password' | 'checkPassword';
 type InputData = Record<
@@ -224,13 +223,13 @@ const Signup = () => {
   }, [inputData.checkPassword.value]);
 
   return (
-    <Wrapper>
-      <TopBtnWrapper>
+    <div className="w-[95vw] flex items-center justify-center flex-col m-auto gap-5">
+      <div className="w-full flex items-center justify-start mt-5 mb-[-20px]">
         <Icon iconStyle={{ size: '20' }} icon="back" onClickHandler={goBack} />
-      </TopBtnWrapper>
+      </div>
       <Title {...PAGE_CONFIGS} />
 
-      <CheckWrapper>
+      <div className="w-full grid grid-cols-[2.5fr_1fr] gap-1.5 items-end">
         <InputLine
           key={INPUT_CONFIGS[0].name}
           {...INPUT_CONFIGS[0]}
@@ -243,11 +242,14 @@ const Signup = () => {
             warning={inputData[INPUT_CONFIGS[0].name as InputKey].error}
           />
         )}
-      </CheckWrapper>
+      </div>
 
       {INPUT_CONFIGS.slice(1).map(({ type, title, name }) => {
         return (
-          <InputWrapper key={name}>
+          <div
+            key={name}
+            className="w-full flex items-center justify-center flex-col"
+          >
             <InputLine
               type={type}
               title={title}
@@ -260,43 +262,13 @@ const Signup = () => {
                 warning={inputData[name as InputKey].error}
               />
             )}
-          </InputWrapper>
+          </div>
         );
       })}
 
       <Button {...SIGNUP_BTN_CONFIG} onClickHandler={submitData} />
-    </Wrapper>
+    </div>
   );
 };
 
 export default Signup;
-
-const Wrapper = styled.div`
-  width: 95vw;
-  ${({ theme }) => theme.flex.center}
-  flex-direction: column;
-  margin: auto;
-
-  gap: 20px;
-`;
-
-const TopBtnWrapper = styled.div`
-  width: 100%;
-  ${({ theme }) => theme.flex.left}
-  margin-top: 20px;
-  margin-bottom: -20px;
-`;
-
-const InputWrapper = styled.div`
-  width: 100%;
-  ${({ theme }) => theme.flex.center}
-  flex-direction: column;
-`;
-
-const CheckWrapper = styled.div`
-  width: 100%;
-  display: grid;
-  grid-template-columns: 2.5fr 1fr;
-  gap: 6px;
-  align-items: end;
-`;
