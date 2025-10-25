@@ -3,7 +3,6 @@ import { useNavigate } from 'react-router-dom';
 import { PostsContext } from '../ContextAPI/PostsContext';
 import useCallHandler from '../hooks/useCallHandler';
 import Icon from './Icon';
-import styled, { css } from 'styled-components';
 import AvatarIcon from './AvatarIcon';
 
 export type PostType = 'listItem' | 'viewItem';
@@ -57,20 +56,41 @@ const PostBox: React.FC<PostInfo> = ({
     }
   };
 
+  const isListItem = type === 'listItem';
+  const wrapperClasses = `w-full flex flex-col justify-between items-left p-4 mb-[3px] bg-bgBlack rounded-basic ${
+    isListItem
+      ? 'h-32 border-b border-darkGray cursor-pointer hover:border-0 hover:outline hover:outline-2 hover:outline-skyblue'
+      : 'h-[300px] cursor-default'
+  }`;
+
+  const headerClasses = `text-left text-white font-bold ${
+    isListItem
+      ? 'text-base whitespace-nowrap text-ellipsis overflow-hidden mb-2.5'
+      : 'text-lg mb-5'
+  }`;
+
+  const userAreaClasses = `flex items-center justify-center self-start gap-[7px] text-right text-sm text-gray ${
+    isListItem ? 'mb-2.5' : 'mb-[25px]'
+  }`;
+
+  const contentClasses = `h-full text-left text-base text-lightGray font-light ${
+    isListItem ? 'line-clamp-3 p-0 h-auto' : 'pb-5 overflow-scroll'
+  }`;
+
   return (
-    <Wrapper $type={type} onClick={clickHandler}>
-      <TopArea>
+    <article className={wrapperClasses} onClick={clickHandler}>
+      <div className="h-[90%] flex flex-col items-left">
         {name && colorCode && (
-          <UserArea $type={type}>
+          <p className={userAreaClasses}>
             <AvatarIcon name={name} colorCode={colorCode} size="18px" />
             {name}
-          </UserArea>
+          </p>
         )}
-        <Header $type={type}>{title}</Header>
-        <Content $type={type}>{content}</Content>
-      </TopArea>
-      <BottomArea>
-        {date && <Date>{date}</Date>}
+        <h5 className={headerClasses}>{title}</h5>
+        <div className={contentClasses}>{content}</div>
+      </div>
+      <div className="h-[10%] flex items-center justify-between py-[15px] px-0 pb-2.5">
+        {date && <p className="text-left text-[13px] text-gray">{date}</p>}
         {type === 'viewItem' && (
           <Icon
             icon="trash"
@@ -78,120 +98,9 @@ const PostBox: React.FC<PostInfo> = ({
             onClickHandler={deletePost}
           />
         )}
-      </BottomArea>
-    </Wrapper>
+      </div>
+    </article>
   );
 };
 
 export default PostBox;
-
-const Wrapper = styled.article<{ $type: PostType }>`
-  width: 100%;
-  height: 300px;
-  display: flex;
-  justify-content: space-between;
-  align-items: left;
-  flex-direction: column;
-
-  padding: 16px 20px;
-  margin-bottom: 3px;
-
-  background-color: ${({ theme }) => theme.colors.bgBlack};
-  border-radius: ${({ theme }) => theme.radius.basic};
-
-  cursor: default;
-
-  ${({ $type }) =>
-    $type === 'listItem' &&
-    css`
-      height: 128px;
-      border-bottom: 1px solid ${({ theme }) => theme.colors.darkGray};
-
-      cursor: pointer;
-      &:hover {
-        border: none;
-        outline: 2px solid ${({ theme }) => theme.colors.skyblue};
-      }
-    `}
-`;
-
-const TopArea = styled.div`
-  height: 90%;
-  display: flex;
-  align-items: left;
-  flex-direction: column;
-`;
-
-const Header = styled.h5<{ $type: PostType }>`
-  text-align: left;
-  ${({ theme }) => theme.fonts.title}
-  font-size: 18px;
-  margin-bottom: 20px;
-
-  ${({ $type }) =>
-    $type === 'listItem' &&
-    css`
-      font-size: 16px;
-      white-space: nowrap;
-      text-overflow: ellipsis;
-      overflow: hidden;
-      margin-bottom: 10px;
-    `}
-`;
-
-const UserArea = styled.p<{ $type: PostType }>`
-  ${({ theme }) => theme.flex.center}
-  align-self: flex-start;
-
-  gap: 7px;
-
-  margin-bottom: 25px;
-
-  text-align: right;
-  font-size: 14px;
-  color: ${({ theme }) => theme.colors.gray};
-
-  ${({ $type }) =>
-    $type === 'listItem' &&
-    css`
-      margin-bottom: 10px;
-    `}
-`;
-
-const Content = styled.div<{ $type: PostType }>`
-  height: 100%;
-  padding: 0px 0 20px 0;
-
-  ${({ theme }) => theme.fonts.content}
-  text-align: left;
-  font-size: 16px;
-  overflow: scroll;
-
-  ${({ $type }) =>
-    $type === 'listItem' &&
-    css`
-      display: -webkit-box;
-      -webkit-line-clamp: 3;
-      -webkit-box-orient: vertical;
-      text-overflow: ellipsis;
-      overflow: hidden;
-      padding: 0;
-      height: auto;
-
-      &:hover {
-        box-shadow: none;
-      }
-    `}
-`;
-
-const BottomArea = styled.div`
-  height: 10%;
-  ${({ theme }) => theme.flex.between}
-  padding: 15px 0 10px 0;
-`;
-
-const Date = styled.p`
-  text-align: left;
-  font-size: 13px;
-  color: ${({ theme }) => theme.colors.gray};
-`;

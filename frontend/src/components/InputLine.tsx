@@ -1,5 +1,4 @@
 import React from 'react';
-import styled from 'styled-components';
 
 interface InputLineProps {
   type: string;
@@ -15,45 +14,20 @@ const InputLine: React.FC<InputLineProps> = ({
   onChangeHandler,
 }) => {
   return (
-    <Wrapper>
-      {title && <Title>{title}</Title>}
-      <Input
+    <div className="w-full">
+      {title && (
+        <h5 className="font-bold text-lg text-lightGray mb-[3px]">{title}</h5>
+      )}
+      <input
         type={type}
         name={name}
         onChange={e => {
           onChangeHandler(e);
         }}
+        className="w-full h-auto p-[15px] flex items-center justify-start rounded-basic border border-gray bg-bgBlack text-white focus:border-0 focus:outline-2 focus:outline-skyblue focus:outline focus:rounded-basic"
       />
-    </Wrapper>
+    </div>
   );
 };
 
 export default InputLine;
-
-const Wrapper = styled.div`
-  width: 100%;
-`;
-
-const Title = styled.h5`
-  ${({ theme }) => theme.fonts.button}
-  margin-bottom: 3px;
-  color: ${({ theme }) => theme.colors.lightGray};
-`;
-
-const Input = styled.input`
-  width: 100%;
-  height: auto;
-  padding: 15px;
-  ${({ theme }) => theme.flex.left}
-  border-radius: ${({ theme }) => theme.radius.basic};
-  border: 1px solid ${({ theme }) => theme.colors.gray};
-  background-color: ${({ theme }) => theme.colors.bgBlack};
-
-  color: ${({ theme }) => theme.colors.white};
-
-  &:focus {
-    border: none;
-    outline: 2px solid ${({ theme }) => theme.colors.skyblue} !important;
-    border-radius: ${({ theme }) => theme.radius.basic};
-  }
-`;

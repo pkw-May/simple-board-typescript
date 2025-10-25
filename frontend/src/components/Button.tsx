@@ -1,5 +1,4 @@
-import React from 'react';
-import styled from 'styled-components';
+import React, { useState } from 'react';
 
 interface BtnProps {
   btnName: string;
@@ -15,54 +14,49 @@ interface BtnStyle {
   smallFont?: boolean;
 }
 
+const colorMap: { [key: string]: string } = {
+  white: 'rgb(255, 255, 255)',
+  lightGray: 'rgb(240, 240, 240)',
+  gray: 'rgb(200, 200, 200)',
+  darkGray: 'rgb(150, 150, 150)',
+  orange: 'rgb(255, 165, 0)',
+  skyblue: 'rgb(51, 215, 255)',
+  red: 'rgb(255, 51, 138)',
+  green: 'rgb(51, 255, 162)',
+  bgBlack: '#3c4756',
+  black: '#313a47',
+};
+
 const Button: React.FC<BtnProps> = ({ btnName, btnStyle, onClickHandler }) => {
+  const [isHovered, setIsHovered] = useState(false);
+
+  const bgColor = btnStyle?.bgColor || 'skyblue';
+  const hoverBgColor = btnStyle?.hoverBgColor || 'skyblue';
+  const fontColor = btnStyle?.fontColor || 'darkGray';
+  const hoverColor = btnStyle?.hoverColor || 'white';
+  const padding = btnStyle?.smallFont ? 'py-[13px] px-2' : 'py-[13px] px-10';
+
+  const backgroundColor = isHovered
+    ? colorMap[hoverBgColor]
+    : colorMap[bgColor];
+  const textColor = isHovered ? colorMap[hoverColor] : colorMap[fontColor];
+
   return (
-    <Wrapper
-      $btnStyle={btnStyle}
+    <button
+      className={`w-full ${padding} rounded-basic font-bold text-lg cursor-pointer opacity-80 hover:opacity-100 transition-all`}
       onClick={e => {
         onClickHandler(e);
       }}
+      style={{
+        backgroundColor,
+        color: textColor,
+      }}
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
     >
       {btnName}
-    </Wrapper>
+    </button>
   );
 };
 
 export default Button;
-
-const Wrapper = styled.button<{ $btnStyle?: BtnStyle }>`
-  width: 100%;
-
-  padding: ${({ $btnStyle }) =>
-    $btnStyle?.smallFont ? '13px 8px' : '13px 40px'};
-
-  border-radius: ${({ theme }) => theme.radius.basic};
-
-  background-color: ${({ theme, $btnStyle }) =>
-    $btnStyle?.bgColor
-      ? theme.colors[$btnStyle.bgColor]
-      : theme.colors.skyblue};
-
-  ${({ theme }) => theme.fonts.button}
-
-  color: ${({ theme, $btnStyle }) =>
-    $btnStyle?.fontColor
-      ? theme.colors[$btnStyle.fontColor]
-      : theme.colors.darkGray};
-
-  cursor: pointer;
-  opacity: 0.8;
-
-  &:hover {
-    opacity: 1;
-    background-color: ${({ theme, $btnStyle }) =>
-      $btnStyle?.hoverBgColor
-        ? theme.colors[$btnStyle.hoverBgColor]
-        : theme.colors.skyblue};
-
-    color: ${({ theme, $btnStyle }) =>
-      $btnStyle?.hoverColor
-        ? theme.colors[$btnStyle.hoverColor]
-        : theme.colors.white};
-  }
-`;

@@ -4,7 +4,6 @@ import { AccountContext } from '../../ContextAPI/AccountContext';
 import { useFormValidation } from '../../hooks/useFormValidation';
 import { Icon, Title, Button, InputLine, WarningLine } from '../../components';
 import { PAGE_CONFIGS, BUTTON_CONFIGS, INPUT_CONFIGS } from './DATA';
-import styled from 'styled-components';
 
 type InputKey = 'email' | 'password';
 
@@ -104,13 +103,16 @@ const Signin: React.FC = () => {
   };
 
   return (
-    <Wrapper>
-      <TopBtnWrapper>
+    <div className="w-[95vw] flex items-center justify-center flex-col m-auto gap-5">
+      <div className="w-full flex items-center justify-end mt-5 mb-[-20px]">
         <Icon iconStyle={{ size: '20' }} icon="home" onClickHandler={goHome} />
-      </TopBtnWrapper>
+      </div>
       <Title {...PAGE_CONFIGS} />
       {INPUT_CONFIGS.map(({ type, title, name }) => (
-        <InputWrapper key={name}>
+        <div
+          key={name}
+          className="w-full flex items-center justify-center flex-col mb-5"
+        >
           <InputLine
             type={type}
             title={title}
@@ -123,9 +125,9 @@ const Signin: React.FC = () => {
               warning={inputData[name as InputKey].error}
             />
           )}
-        </InputWrapper>
+        </div>
       ))}
-      <ButtonWrapper>
+      <div className="w-full flex items-center justify-center flex-col gap-2.5">
         {BUTTON_CONFIGS.map(({ type, btnName, btnStyle }) => (
           <Button
             key={btnName}
@@ -136,40 +138,9 @@ const Signin: React.FC = () => {
             }
           />
         ))}
-      </ButtonWrapper>
-    </Wrapper>
+      </div>
+    </div>
   );
 };
 
 export default Signin;
-
-const Wrapper = styled.div`
-  width: 95vw;
-
-  ${({ theme }) => theme.flex.center}
-  flex-direction: column;
-  margin: auto;
-  gap: 20px;
-`;
-
-const TopBtnWrapper = styled.div`
-  width: 100%;
-  ${({ theme }) => theme.flex.right}
-
-  margin-top: 20px;
-  margin-bottom: -20px;
-`;
-
-const InputWrapper = styled.div`
-  width: 100%;
-  ${({ theme }) => theme.flex.center}
-  flex-direction: column;
-  margin-bottom: 20px;
-`;
-
-const ButtonWrapper = styled.div`
-  width: 100%;
-  ${({ theme }) => theme.flex.center}
-  flex-direction: column;
-  gap: 10px;
-`;

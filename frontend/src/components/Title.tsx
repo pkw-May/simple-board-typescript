@@ -1,17 +1,11 @@
 import React from 'react';
-import styled from 'styled-components';
 
 interface TitleProps {
   title: string;
 }
 
 const Title: React.FC<TitleProps> = ({ title }) => {
-  return <Wrapper>{title}</Wrapper>;
+  return <h3 className="font-bold text-2xl text-white p-5">{title}</h3>;
 };
 
 export default Title;
-
-const Wrapper = styled.h3`
-  ${({ theme }) => theme.fonts.title}
-  padding: 20px
-`;

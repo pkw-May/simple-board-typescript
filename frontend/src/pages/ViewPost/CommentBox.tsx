@@ -2,7 +2,6 @@ import React, { useContext } from 'react';
 import { CommentsContext } from '../../ContextAPI/CommentsContext';
 import useCallHandler from '../../hooks/useCallHandler';
 import { Icon, AvatarIcon } from '../../components';
-import styled from 'styled-components';
 
 export interface CommentInfo {
   postId?: number;
@@ -33,69 +32,27 @@ const CommentBox: React.FC<CommentInfo> = ({
   };
 
   return (
-    <Wrapper>
-      <LeftArea>
+    <article className="w-full flex gap-5 p-4 rounded-basic bg-bgBlack">
+      <div className="flex items-center justify-center">
         <AvatarIcon name={name} colorCode={colorCode} size="30px" />
-      </LeftArea>
-      <RightArea>
-        <HeaderWrapper>
-          <Header>{name}</Header>
+      </div>
+      <div className="w-full flex-col">
+        <div className="w-full flex items-center justify-between pb-[5px] mb-2.5">
+          <h5 className="text-lightGray text-left">{name}</h5>
           <Icon
             icon="trash"
             iconStyle={{ size: '14', color: 'red', disable: false }}
             onClickHandler={deleteComment}
           />
-        </HeaderWrapper>
-        <BodyWrapper>
-          <Comment>{content}</Comment>
-        </BodyWrapper>
-      </RightArea>
-    </Wrapper>
+        </div>
+        <div className="w-full mt-[5px]">
+          <div className="font-light text-base text-lightGray text-left overflow-scroll">
+            {content}
+          </div>
+        </div>
+      </div>
+    </article>
   );
 };
 
 export default CommentBox;
-
-const Wrapper = styled.article`
-  width: 100%;
-  display: flex;
-  gap: 20px;
-
-  padding: 16px 18px;
-
-  border-radius: ${({ theme }) => theme.radius.basic};
-  background-color: ${({ theme }) => theme.colors.bgBlack};
-`;
-
-const LeftArea = styled.div`
-  ${({ theme }) => theme.flex.center}
-`;
-
-const RightArea = styled.div`
-  width: 100%;
-  flex-direction: column;
-`;
-
-const HeaderWrapper = styled.div`
-  width: 100%;
-  ${({ theme }) => theme.flex.between}
-  padding-bottom: 5px;
-  margin-bottom: 10px;
-`;
-
-const Header = styled.h5`
-  color: ${({ theme }) => theme.colors.lightGray};
-  text-align: left;
-`;
-
-const BodyWrapper = styled.div`
-  width: 100%;
-  margin-top: 5px;
-`;
-
-const Comment = styled.div`
-  ${({ theme }) => theme.fonts.comment}
-  text-align: left;
-
-  overflow: scroll;
-`;

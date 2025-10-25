@@ -4,7 +4,6 @@ import { PostsContext } from '../../ContextAPI/PostsContext';
 import useCallHandler from '../../hooks/useCallHandler';
 import { Icon, Title, Button, InputBox, InputLine } from '../../components';
 import { PAGE_CONFIGS, BUTTON_CONFIGS } from './DATA';
-import styled from 'styled-components';
 
 const AddPost: React.FC = () => {
   const { createPost } = useContext(PostsContext);
@@ -53,14 +52,14 @@ const AddPost: React.FC = () => {
   };
 
   return (
-    <Wrapper>
-      <TopBtnWrapper>
+    <div className="w-[95vw] flex items-center justify-center flex-col m-auto gap-5">
+      <div className="w-full flex items-center justify-start mt-5 mb-[-30px]">
         <Icon
           icon="back"
           iconStyle={{ size: '20' }}
           onClickHandler={goToList}
         />
-      </TopBtnWrapper>
+      </div>
 
       <Title title={PAGE_CONFIGS.title} />
       <InputLine
@@ -76,24 +75,8 @@ const AddPost: React.FC = () => {
         title={PAGE_CONFIGS.inputContent.title}
       />
       <Button {...BUTTON_CONFIGS} onClickHandler={submitPost} />
-    </Wrapper>
+    </div>
   );
 };
 
 export default AddPost;
-
-const Wrapper = styled.div`
-  width: 95vw;
-  ${({ theme }) => theme.flex.center}
-  flex-direction: column;
-  margin: auto;
-  gap: 20px;
-`;
-
-const TopBtnWrapper = styled.div`
-  width: 100%;
-  ${({ theme }) => theme.flex.left}
-
-  margin-top: 20px;
-  margin-bottom: -30px;
-`;
